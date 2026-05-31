@@ -1,0 +1,318 @@
+INSTRUCCIONES DE ACCESO AL REPOSITORIO
+Aplicación móvil Meal Firebase Auth - Semana 6
+
+Repositorio GitHub:
+https://github.com/Parterdev/06_meal_firebase_auth
+
+DESCRIPCIÓN DEL PROYECTO
+
+Aplicación móvil desarrollada con React Native CLI y TypeScript para consumir una API pública mediante Axios e integrar autenticación con Firebase Authentication.
+
+La aplicación permite registrar usuarios, iniciar sesión, mantener la sesión activa, cerrar sesión y acceder a un catálogo de recetas consumido desde TheMealDB API. Además, permite buscar recetas por nombre, visualizar imágenes en la lista y consultar el detalle completo de una receta seleccionada.
+
+El proyecto fue desarrollado tomando como referencia el documento de la actividad de la Semana 6, donde se solicita integrar Firebase Authentication, Axios, React Navigation, búsqueda, visualización de imágenes y consumo de una API pública. En este caso se utilizó TheMealDB como API pública para consultar recetas. 
+
+DATOS ACADÉMICOS
+
+Carrera: Ingeniería Informática
+Nivel: 7mo "A"
+Asignatura: Desarrollo de aplicaciones móviles con React Native
+Autor: Paúl Terán
+
+CONFIGURACIÓN IMPORTANTE DE FIREBASE
+
+Por seguridad y para evitar consumo no autorizado de los servicios de Firebase, el archivo:
+
+src/config/firebaseConfig.ts
+
+se encuentra subido al repositorio con valores genéricos por defecto:
+
+apiKey: 'TU_API_KEY'
+authDomain: 'TU_AUTH_DOMAIN'
+projectId: 'TU_PROJECT_ID'
+storageBucket: 'TU_STORAGE_BUCKET'
+messagingSenderId: 'TU_MESSAGING_SENDER_ID'
+appId: 'TU_APP_ID'
+
+Para ejecutar correctamente la aplicación, se debe crear un proyecto propio en Firebase Console y reemplazar estos valores por las credenciales reales del proyecto.
+
+También se debe habilitar el siguiente servicio en Firebase:
+
+- Firebase Authentication.
+- Proveedor Email/Password.
+
+El proyecto fue probado localmente con credenciales reales de Firebase, pero dichas credenciales no se incluyen en el repositorio por motivos de seguridad.
+
+API PÚBLICA UTILIZADA
+
+API:
+TheMealDB
+
+URL base:
+https://www.themealdb.com/api/json/v1/1/
+
+Endpoints utilizados:
+
+1. Búsqueda/listado de recetas:
+
+search.php?s=
+
+2. Detalle de receta por ID:
+
+lookup.php?i={mealId}
+
+Esta API permite consultar recetas con imágenes, categoría, país u origen, instrucciones e ingredientes.
+
+FUNCIONALIDADES PRINCIPALES
+
+- Registro de usuario con Firebase Authentication.
+- Inicio de sesión con email y contraseña.
+- Logout funcional.
+- Persistencia de sesión con AsyncStorage.
+- Redirección automática según el estado de autenticación.
+- Consumo de API pública con Axios.
+- Instancia centralizada de Axios con baseURL y timeout.
+- Interceptores de request y response.
+- Manejo de estados loading, error y data.
+- Listado de recetas usando FlatList.
+- Búsqueda de recetas por nombre en tiempo real.
+- Mensaje visible cuando no existen resultados.
+- Visualización de imágenes en las tarjetas de recetas.
+- Visualización de imagen grande en la pantalla de detalle.
+- Manejo de imagen por defecto cuando una imagen no carga.
+- Pantalla de detalle con información completa de la receta.
+- Navegación entre Login, Registro, Home y Detalle.
+- Tipado con TypeScript.
+- Separación de responsabilidades mediante carpetas api, components, config, context, hooks, navigation, screens, styles, types y utils.
+
+FLUJO DE AUTENTICACIÓN
+
+1. El usuario abre la aplicación.
+2. Si no existe sesión activa, se muestra la pantalla de Login.
+3. Desde Login puede navegar a Registro.
+4. En Registro se crea una cuenta con email y contraseña usando Firebase Authentication.
+5. Al registrarse correctamente, la aplicación redirige automáticamente al Home.
+6. Si el usuario ya tiene cuenta, puede iniciar sesión desde Login.
+7. La sesión se mantiene activa mediante Firebase Auth y AsyncStorage.
+8. Al cerrar sesión, se limpia la sesión local y se vuelve a la pantalla de Login.
+
+VALIDACIONES IMPLEMENTADAS EN AUTENTICACIÓN
+
+- El correo electrónico es obligatorio.
+- El correo debe tener formato válido.
+- La contraseña es obligatoria.
+- La contraseña debe tener al menos 6 caracteres para registro.
+- La confirmación de contraseña es obligatoria.
+- Las contraseñas deben coincidir.
+- Se muestran alertas cuando el formulario es inválido.
+- Se muestran mensajes de error cuando Firebase Authentication devuelve un error.
+
+FLUJO DE CONSUMO DE API
+
+1. Al ingresar al Home, la aplicación consulta recetas desde TheMealDB usando Axios.
+2. La llamada se realiza desde una instancia centralizada de Axios.
+3. Los interceptores registran las solicitudes y respuestas en consola.
+4. La información recibida se transforma mediante funciones de mapeo.
+5. Las recetas se muestran en una lista con FlatList.
+6. Cada tarjeta muestra nombre, origen, categoría e imagen.
+7. El buscador filtra los resultados en tiempo real por nombre.
+8. Si no existen resultados, se muestra un mensaje visible.
+9. Al seleccionar una receta, se navega al detalle usando el ID de la receta.
+10. En detalle se consulta la información completa usando el endpoint lookup.php.
+
+PANTALLA DE DETALLE
+
+La pantalla de detalle muestra:
+
+- Imagen grande de la receta.
+- Nombre de la receta.
+- Categoría.
+- Origen o país.
+- Ingredientes principales.
+- Instrucciones de preparación.
+- Enlace de video si la API lo proporciona.
+
+Esto cumple con el requerimiento de mostrar mínimo 4 campos de información además de la imagen.
+
+DATOS DE PRUEBA UTILIZADOS PARA LA DEMOSTRACIÓN
+
+Usuario de prueba:
+
+Correo:
+litmeilateran@outlook.com
+
+El usuario fue creado desde la aplicación utilizando Firebase Authentication.
+
+Recetas consultadas desde TheMealDB:
+
+- Flan
+- Ezme
+- Kabse
+- Satee
+
+También se realizaron pruebas de búsqueda por nombre desde la barra de búsqueda de la pantalla principal.
+
+EVIDENCIAS
+
+Las evidencias de la actividad se encuentran en la carpeta:
+
+src/documents/
+
+Dentro de esta carpeta se incluyen capturas relacionadas con:
+
+- Pantalla de Login.
+- Pantalla de Registro.
+- Registro de usuario con Firebase Authentication.
+- Pantalla principal con recetas cargadas desde TheMealDB.
+- Búsqueda de recetas por nombre.
+- Mensaje cuando no existen resultados.
+- Pantalla de detalle de receta.
+- Capturas de Postman probando los endpoints utilizados.
+- Archivo de instrucciones de acceso al repositorio.
+
+También se recomienda revisar las capturas de Postman, ya que el documento guía solicita evidenciar los endpoints usados para el consumo de la API pública.
+
+ESTRUCTURA PRINCIPAL DEL PROYECTO
+
+- App.tsx
+- index.js
+- src/api/axiosClient.ts
+- src/api/mealApi.ts
+- src/components/AppButton.tsx
+- src/components/AppTextInput.tsx
+- src/components/EmptyState.tsx
+- src/components/MealCard.tsx
+- src/components/SearchBar.tsx
+- src/config/firebaseConfig.ts
+- src/context/AuthContext.tsx
+- src/hooks/useMeals.ts
+- src/navigation/AppStack.tsx
+- src/navigation/AuthStack.tsx
+- src/navigation/RootNavigator.tsx
+- src/navigation/types.ts
+- src/screens/LoginScreen.tsx
+- src/screens/RegisterScreen.tsx
+- src/screens/HomeScreen.tsx
+- src/screens/DetailScreen.tsx
+- src/services/authService.ts
+- src/services/sessionService.ts
+- src/styles/appStyles.ts
+- src/types/auth.ts
+- src/types/meal.ts
+- src/utils/mealMapper.ts
+- src/utils/validations.ts
+- src/documents/instrucciones_meal_firebase_auth.txt
+
+COMPONENTES UTILIZADOS DE REACT NATIVE
+
+- View
+- Text
+- TextInput
+- TouchableOpacity
+- ScrollView
+- FlatList
+- Image
+- ActivityIndicator
+- Alert
+- StatusBar
+- KeyboardAvoidingView
+- RefreshControl
+- StyleSheet
+
+LIBRERÍAS Y DEPENDENCIAS UTILIZADAS
+
+- React Native CLI.
+- TypeScript.
+- Firebase.
+- Firebase Authentication.
+- Axios.
+- React Navigation.
+- Native Stack Navigator.
+- React Native Screens.
+- React Native Safe Area Context.
+- AsyncStorage.
+
+Dependencias principales instaladas:
+
+npm install firebase
+npm install axios
+npm install @react-navigation/native
+npm install @react-navigation/native-stack
+npm install react-native-screens react-native-safe-area-context
+npm install @react-native-async-storage/async-storage
+
+REQUERIMIENTOS IMPLEMENTADOS
+
+- Pantalla de Login con email y contraseña.
+- Pantalla de Registro con validaciones.
+- Logout funcional.
+- Persistencia de sesión con AsyncStorage.
+- AuthStack para Login y Registro.
+- AppStack para Home y Detalle.
+- Redirección automática según sesión.
+- Instancia centralizada de Axios.
+- baseURL configurada para TheMealDB.
+- Timeout configurado en Axios.
+- Interceptores de request y response.
+- Interfaces TypeScript para autenticación y recetas.
+- Manejo de estados loading, error y data.
+- FlatList con datos de la API.
+- Barra de búsqueda en tiempo real por nombre.
+- Mensaje cuando no hay resultados.
+- Imágenes en tarjetas de lista.
+- Imagen grande en pantalla de detalle.
+- Manejo de imagen por defecto cuando una imagen no carga.
+- Pantalla de detalle con más de 4 campos de información.
+- Código organizado por responsabilidades.
+- Uso de React Native CLI en lugar de Expo.
+
+INSTRUCCIONES DE INSTALACIÓN Y EJECUCIÓN
+
+1. Clonar el repositorio:
+
+git clone https://github.com/Parterdev/06_meal_firebase_auth.git
+
+2. Ingresar al proyecto:
+
+cd 06_meal_firebase_auth
+
+3. Instalar dependencias:
+
+npm install
+
+4. Configurar Firebase:
+
+Abrir el archivo:
+
+src/config/firebaseConfig.ts
+
+Reemplazar los valores por defecto por las credenciales reales del proyecto Firebase propio.
+
+5. Habilitar Firebase Authentication:
+
+En Firebase Console:
+
+Build > Authentication > Sign-in method > Email/Password > Enable
+
+6. Ejecutar Metro:
+
+npm run start
+
+7. Ejecutar en Android:
+
+npm run android
+
+8. Ejecutar en iOS:
+
+cd ios
+pod install
+cd ..
+npm run ios
+
+NOTA FINAL
+
+El repositorio contiene el código fuente completo de la aplicación, la estructura de carpetas solicitada, el consumo de TheMealDB API mediante Axios, autenticación con Firebase Authentication y las evidencias de funcionamiento dentro de la carpeta src/documents/.
+
+El archivo firebaseConfig.ts no incluye credenciales reales para evitar exposición pública del proyecto Firebase utilizado durante el desarrollo. Para ejecutar la aplicación, se deben configurar credenciales propias de Firebase.
+
+La actividad fue desarrollada en React Native CLI, manteniendo compatibilidad con los requerimientos definidos en el documento guía de la Semana 6.
